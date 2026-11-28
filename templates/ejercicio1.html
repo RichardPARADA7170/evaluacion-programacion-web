@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicio 1 - Cálculo de compras</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="contenedor tarjeta formulario">
+    <h1>Cálculo de compras</h1>
+    <p class="subtitulo">Cada tarro de pintura tiene un valor de $9.000</p>
+    <form action="{{ url_for('calcular_ejercicio1') }}" method="post">
+      <label for="nombre">Ingresa tu nombre</label>
+      <input id="nombre" name="nombre" type="text" value="{{ nombre|default('') }}" required maxlength="80">
+
+      <label for="edad">Ingresa tu edad</label>
+      <input id="edad" name="edad" type="number" min="0" step="1" value="{{ edad|default('') }}" required>
+
+      <label for="cantidad">Ingresa la cantidad de tarros de pintura a comprar</label>
+      <input id="cantidad" name="cantidad" type="number" min="1" step="1" value="{{ cantidad|default('') }}" required>
+
+      {% if error %}<p class="mensaje error" role="alert">{{ error }}</p>{% endif %}
+      <button class="boton boton-primario" type="submit">Calcular</button>
+    </form>
+    <a class="volver" href="{{ url_for('inicio') }}">Volver al menú</a>
+  </main>
+</body>
+</html>

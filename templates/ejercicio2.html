@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicio 2 - Inicio de sesión</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="contenedor tarjeta formulario">
+    <h1>Inicio de sesión</h1>
+    <form action="{{ url_for('verificar_ejercicio2') }}" method="post">
+      <label for="nombre">Ingresa tu nombre</label>
+      <input id="nombre" name="nombre" type="text" required autocomplete="username" maxlength="40">
+
+      <label for="contrasena">Ingresa tu contraseña</label>
+      <input id="contrasena" name="contrasena" type="password" required autocomplete="current-password">
+
+      <button class="boton boton-primario" type="submit">Verificar</button>
+    </form>
+    <a class="volver" href="{{ url_for('inicio') }}">Volver al menú</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultado</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="contenedor tarjeta resultado">
+    {% if tipo == 'compra' %}
+      <h1>Resultado de la compra</h1>
+      <div class="detalle-resultado">
+        <p>Nombre del cliente: <strong>{{ nombre }}</strong></p>
+        <p>Cantidad de tarros: <strong>{{ cantidad }}</strong></p>
+        <p>Total sin descuento: <strong>{{ total|pesos }}</strong></p>
+        <p>Descuento aplicado: <strong>{{ porcentaje }}% ({{ descuento|pesos }})</strong></p>
+        <p class="total-final">El total a pagar es de <strong>{{ pagar|pesos }}</strong></p>
+      </div>
+    {% else %}
+      <h1>Inicio de sesión</h1>
+      <p class="mensaje {{ 'exito' if correcto else 'error' }}" role="status">{{ mensaje }}</p>
+    {% endif %}
+    <a class="boton boton-primario enlace-boton" href="{{ url_for('inicio') }}">Volver al menú</a>
+  </main>
+</body>
+</html>
